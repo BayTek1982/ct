@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayazit CT-Schule</title>
+<meta name="description" content="Röntgentechnik und Computertomographie verstehen.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Bayazit CT-Schule">
+<meta property="og:description" content="Röntgentechnik und Computertomographie verstehen.">
+<meta property="og:url" content="https://ct.kompassapps.de/">
+<meta property="og:image" content="https://ct.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05080d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1097,7 +1107,7 @@ EXTRA.pruefplanung=(ex)=>{
 };
 
 /* ---- 3D-Bauteil ---- */
-function loadThree(cb,err){if(window.THREE)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=cb;s.onerror=err;document.head.appendChild(s);}
+function loadThree(cb,err){if(window.THREE)return cb();const s=document.createElement('script');s.src='three.min.js';s.onload=cb;s.onerror=err;document.head.appendChild(s);}
 EXTRA.bauteil3d=(ex)=>{
   ex.innerHTML=`<div class="panel fx" style="--i:2;padding:10px"><div id="t3wrap" style="position:relative;border-radius:12px;overflow:hidden;background:#070b11;touch-action:none"><canvas id="t3" style="height:340px"></canvas>
   <div style="position:absolute;left:10px;top:10px" class="pills"><span class="pill" style="--ac:${V.li}" id="t3info">LADE 3D …</span></div>
@@ -1341,5 +1351,7 @@ TL.splice(TL.findIndex(t=>t[0]==='2021'),0,['2010er','CT als Messgerät','Die Ri
 render();
 if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
+<script src="kompass-start.js" data-frei="1"></script>
+<script src="kompass-farben.js"></script>
 </body>
 </html>
